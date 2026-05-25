@@ -11,4 +11,47 @@
     Name:<input type="text"><br><br>
     Password:<input type="text">
 </body>
+<script>
+    const form = document.getElementById("loginForm");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Input values
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      // Error elements
+      const usernameError = document.getElementById("usernameError");
+      const passwordError = document.getElementById("passwordError");
+      const successMessage = document.getElementById("successMessage");
+
+      // Clear previous messages
+      usernameError.textContent = "";
+      passwordError.textContent = "";
+      successMessage.textContent = "";
+
+      let isValid = true;
+
+      // Username validation
+      if (username === "") {
+        usernameError.textContent = "Username is required";
+        isValid = false;
+      }
+
+      // Password validation
+      if (password === "") {
+        passwordError.textContent = "Password is required";
+        isValid = false;
+      } else if (password.length < 6) {
+        passwordError.textContent = "Password must be at least 6 characters";
+        isValid = false;
+      }
+
+      // Success message
+      if (isValid) {
+        successMessage.textContent = "Login successful!";
+      }
+    });
+  </script>
 </html>
